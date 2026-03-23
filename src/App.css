@@ -1,0 +1,36 @@
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+.app-header {
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+  backdrop-filter: blur(12px);
+}
+.header-brand { display: flex; align-items: center; gap: 12px; }
+.brand-icon { font-size: 2rem; }
+.brand-title {
+  font-size: 1.5rem; font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.brand-sub { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.5px; }
+
+.app-nav {
+  background: var(--bg-secondary);
+  padding: 0 28px;
+  display: flex; gap: 4px;
+  border-bottom: 1px solid var(--border-color);
+}
+.nav-tab {
+  padding: 12px 22px; border: none; background: none;
+  color: var(--text-secondary); cursor: pointer;
+  font-size: 0.875rem; font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transition: var(--transition);
+}
+.nav-tab:hover { color: var(--text-primary); background: var(--bg-tertiary); }
+.nav-tab.active { color: var(--accent-blue); border-bottom-color: var(--accent-blue); }
+
+.app-main { flex: 1; padding: 28px; max-width: 1100px; margin: 0 auto; width: 100%; }

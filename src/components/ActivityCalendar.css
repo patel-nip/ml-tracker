@@ -1,0 +1,131 @@
+.ac-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ac-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.ac-stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.ac-stat-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--a);
+}
+.ac-stat-val {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--a);
+}
+.ac-stat-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.ac-cal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+.ac-cal-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ac-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ---- Override react-calendar dark theme ---- */
+.react-calendar {
+  background: transparent !important;
+  border: none !important;
+  color: var(--text-primary) !important;
+  font-family: inherit !important;
+  width: 100% !important;
+  max-width: 460px;
+  margin: 0 auto;
+}
+.react-calendar__navigation button {
+  background: none !important;
+  border: none !important;
+  color: var(--text-primary) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  padding: 8px !important;
+  border-radius: var(--radius-sm) !important;
+  transition: var(--transition) !important;
+}
+.react-calendar__navigation button:hover {
+  background: var(--bg-tertiary) !important;
+}
+.react-calendar__month-view__weekdays {
+  color: var(--text-muted) !important;
+  font-size: 0.75rem !important;
+}
+.react-calendar__month-view__weekdays abbr {
+  text-decoration: none !important;
+}
+.react-calendar__tile {
+  background: none !important;
+  color: var(--text-secondary) !important;
+  border: none !important;
+  border-radius: var(--radius-sm) !important;
+  padding: 10px 6px !important;
+  font-size: 0.85rem !important;
+  transition: var(--transition) !important;
+}
+.react-calendar__tile:hover {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-primary) !important;
+}
+.react-calendar__tile--now {
+  background: var(--bg-tertiary) !important;
+  color: var(--accent-blue) !important;
+  font-weight: 700 !important;
+}
+/* Active day highlight */
+.react-calendar__tile.active-day {
+  background: var(--uc) !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 10px var(--udim) !important;
+}
+
+@media (max-width: 640px) {
+  .ac-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}

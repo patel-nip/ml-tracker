@@ -1,0 +1,231 @@
+.ct-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Header Card */
+.ct-header-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+.ct-header-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--uc);
+  box-shadow: 0 0 20px var(--udim);
+}
+.ct-header-info {
+  flex: 1;
+}
+.ct-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.ct-avatar {
+  font-size: 1.5rem;
+}
+.ct-stat {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin-bottom: 14px;
+}
+.ct-bar-track {
+  height: 6px;
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.ct-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 10px currentColor;
+}
+
+/* SVG Ring */
+.ct-ring-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+.ct-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ring-bg {
+  fill: none;
+  stroke: var(--bg-tertiary);
+  stroke-width: 5;
+}
+.ring-prog {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.6s ease;
+}
+.ring-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* Accordion */
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.acc-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.acc-section:hover {
+  border-color: var(--text-muted);
+}
+.acc-section.section-complete {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 12px var(--accent-green-dim);
+}
+
+.acc-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+.acc-header:hover {
+  background: var(--bg-tertiary);
+}
+.acc-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-icon {
+  font-size: 1.1rem;
+}
+.sec-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.acc-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-badge {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.chevron {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  transition: transform 0.25s;
+  display: inline-block;
+}
+.chevron.open {
+  transform: rotate(90deg);
+}
+
+.acc-body {
+  display: none;
+  flex-direction: column;
+  border-top: 1px solid var(--border-color);
+}
+.acc-body.open {
+  display: flex;
+}
+
+/* Curriculum Item Row */
+.ci-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 20px 13px 28px;
+  cursor: pointer;
+  transition: var(--transition);
+  border-bottom: 1px solid var(--border-color);
+}
+.ci-row:last-child {
+  border-bottom: none;
+}
+.ci-row:hover {
+  background: var(--bg-tertiary);
+}
+.ci-row.ci-done {
+  background: var(--udim, var(--accent-blue-dim));
+}
+
+.ci-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--uc, var(--accent-blue));
+  flex-shrink: 0;
+}
+.ci-id {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  min-width: 28px;
+}
+.ci-title {
+  flex: 1;
+  font-size: 0.9rem;
+}
+.ci-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.ci-type {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+.ci-ts {
+  color: var(--accent-green);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
