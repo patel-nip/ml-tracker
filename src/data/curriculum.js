@@ -704,6 +704,6 @@ export const CURRICULUM = [
 ];
 
 export const USERS = {
-    userA: { id: 'userA', name: 'User A', avatar: '\u{1F9D1}\u200D\u{1F4BB}', color: '#3b82f6', dimColor: '#3b82f620' },
-    userB: { id: 'userB', name: 'User B', avatar: '\u{1F469}\u200D\u{1F4BB}', color: '#a855f7', dimColor: '#a855f720' },
+    userA: { id: 'userA', name: 'Apurva', avatar: '🧑‍💻', color: '#3b82f6', dimColor: '#3b82f620' },
+    userB: { id: 'userB', name: 'Nip', avatar: '👩‍💻', color: '#a855f7', dimColor: '#a855f720' },
 };

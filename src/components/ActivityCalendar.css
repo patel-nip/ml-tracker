@@ -4,6 +4,7 @@
   gap: 20px;
 }
 
+/* Stats */
 .ac-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -39,6 +40,7 @@
   margin-top: 4px;
 }
 
+/* Calendar Card */
 .ac-cal-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -53,12 +55,28 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
+.ac-cal-hint {
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+/* Legend */
 .ac-legend {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 18px;
   margin-top: 16px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 0.8rem;
   color: var(--text-secondary);
 }
@@ -67,15 +85,27 @@
   height: 10px;
   border-radius: 50%;
 }
+.legend-dot.green {
+  background: var(--accent-green);
+  box-shadow: 0 0 6px var(--accent-green);
+}
+.legend-dot.red {
+  background: var(--accent-red);
+  box-shadow: 0 0 6px var(--accent-red);
+}
+.legend-dot.dim {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+}
 
-/* ---- Override react-calendar dark theme ---- */
+/* ---- React Calendar dark overrides ---- */
 .react-calendar {
   background: transparent !important;
   border: none !important;
   color: var(--text-primary) !important;
   font-family: inherit !important;
   width: 100% !important;
-  max-width: 460px;
+  max-width: 480px;
   margin: 0 auto;
 }
 .react-calendar__navigation button {
@@ -90,6 +120,9 @@
 }
 .react-calendar__navigation button:hover {
   background: var(--bg-tertiary) !important;
+}
+.react-calendar__navigation button:disabled {
+  opacity: 0.3 !important;
 }
 .react-calendar__month-view__weekdays {
   color: var(--text-muted) !important;
@@ -106,8 +139,9 @@
   padding: 10px 6px !important;
   font-size: 0.85rem !important;
   transition: var(--transition) !important;
+  cursor: pointer !important;
 }
-.react-calendar__tile:hover {
+.react-calendar__tile:hover:not(:disabled) {
   background: var(--bg-tertiary) !important;
   color: var(--text-primary) !important;
 }
@@ -115,17 +149,209 @@
   background: var(--bg-tertiary) !important;
   color: var(--accent-blue) !important;
   font-weight: 700 !important;
+  outline: 1px solid var(--accent-blue) !important;
 }
-/* Active day highlight */
-.react-calendar__tile.active-day {
-  background: var(--uc) !important;
+.react-calendar__tile:disabled {
+  opacity: 0.35 !important;
+  cursor: default !important;
+}
+
+/* ✅ Green — day with activity */
+.react-calendar__tile.day-active {
+  background: #16a34a !important;
   color: #fff !important;
   font-weight: 700 !important;
-  box-shadow: 0 0 10px var(--udim) !important;
+  box-shadow: 0 0 10px #22c55e55 !important;
+}
+.react-calendar__tile.day-active:hover {
+  background: #15803d !important;
+}
+
+/* ❌ Red — past day with no activity */
+.react-calendar__tile.day-missed {
+  background: #7f1d1d !important;
+  color: #fca5a5 !important;
+}
+.react-calendar__tile.day-missed:hover {
+  background: #991b1b !important;
+}
+
+/* ---- Day Detail Panel ---- */
+.ac-detail-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  animation: slideIn 0.2s ease;
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ac-detail-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.ac-detail-header:hover {
+  background: var(--bg-tertiary);
+}
+.ac-detail-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.ac-detail-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ac-detail-dot.green {
+  background: var(--accent-green);
+  box-shadow: 0 0 8px var(--accent-green);
+}
+.ac-detail-dot.red {
+  background: var(--accent-red);
+  box-shadow: 0 0 8px var(--accent-red);
+}
+.ac-detail-date {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ac-detail-sub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+.ac-chevron {
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  transition: transform 0.25s;
+  display: inline-block;
+}
+.ac-chevron.open {
+  transform: rotate(90deg);
+}
+
+.ac-detail-body {
+  border-top: 1px solid var(--border-color);
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Section group inside detail */
+.ac-detail-section {
+  padding: 8px 20px;
+}
+.ac-detail-sec-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+}
+
+/* Individual item row */
+.ac-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  margin-bottom: 6px;
+  transition: var(--transition);
+}
+.ac-detail-item:hover {
+  background: var(--border-color);
+}
+.ac-item-check {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.ac-item-info {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ac-item-id {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.ac-item-title {
+  font-size: 0.875rem;
+  color: var(--text-primary);
+}
+.ac-item-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.ac-item-dur {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+.ac-item-time {
+  font-size: 0.72rem;
+  color: var(--accent-blue);
+  font-weight: 600;
+}
+
+/* Empty day */
+.ac-empty-day {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 24px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.ac-empty-day span {
+  font-size: 1.5rem;
+}
+
+/* Day summary footer */
+.ac-day-summary {
+  margin: 8px 20px 4px;
+  padding: 10px 14px;
+  background: var(--accent-green-dim);
+  border: 1px solid var(--accent-green);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  color: var(--accent-green);
 }
 
 @media (max-width: 640px) {
   .ac-stats {
     grid-template-columns: 1fr 1fr;
+  }
+  .ac-cal-hint {
+    display: none;
+  }
+  .ac-item-meta {
+    display: none;
   }
 }
